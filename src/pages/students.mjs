@@ -1,0 +1,52 @@
+import { audiencePage } from '../audience.mjs'
+
+export default audiencePage({
+  path: '/for/students/',
+  title: 'Study planner for students: time-block classes, study and deadlines',
+  description: 'Put classes, study sessions and deadlines on one weekly time-block planner. Time Wizard runs on your phone and laptop, in 8 languages. Free to start.',
+  h1: 'A study week you can actually see',
+  lede: 'Put classes, study sessions, shifts and deadlines on one weekly grid. Time Wizard shows what to work on now and reminds you before the next block starts.',
+  week: {
+    label: 'Example student week',
+    today: 2,
+    from: 8, to: 21,
+    blocks: [
+      { d: 0, s: 9, e: 10.5, t: 'Biology lecture', c: 1 },
+      { d: 0, s: 13, e: 15, t: 'Study: chem', sub: 'Chapter 6', c: 4 },
+      { d: 0, s: 18, e: 21, t: 'Shift at café', c: 2 },
+      { d: 1, s: 10, e: 11.5, t: 'Calc tutorial', c: 1 },
+      { d: 1, s: 14, e: 16, t: 'Essay draft', c: 4 },
+      { d: 2, s: 9, e: 10.5, t: 'Biology lecture', c: 1 },
+      { d: 2, s: 11, e: 13, t: 'Group project', c: 5 },
+      { d: 2, s: 16, e: 17, t: 'Gym', c: 3 },
+      { d: 2, s: 19, e: 20.5, t: 'Flashcards', c: 4 },
+      { d: 3, s: 10, e: 11.5, t: 'Calc tutorial', c: 1 },
+      { d: 3, s: 13, e: 15, t: 'Lab report', c: 4 },
+      { d: 4, s: 9, e: 10.5, t: 'Biology lecture', c: 1 },
+      { d: 4, s: 12, e: 13, t: 'Essay due', c: 5 },
+      { d: 5, s: 11, e: 14, t: 'Shift at café', c: 2 },
+      { d: 6, s: 17, e: 18, t: 'Plan next week', c: 6 },
+    ],
+  },
+  problemTitle: 'Deadlines are easy to write down and hard to make time for',
+  problem: 'A list of assignments doesn\'t tell you when you\'ll do them. Classes, work shifts and friends fill the week, and the essay ends up squeezed into the night before.',
+  fixes: [
+    'Give every assignment a study block before it\'s due.',
+    'See classes, shifts and study time on the same week.',
+    'Copy a week that worked to the next one in a few taps.',
+    'Get a reminder before each block, on your phone or laptop.',
+  ],
+  helps: [
+    { icon: 'week', title: 'Your timetable, plus study time', text: 'Add classes once, then fill the gaps with study blocks. Colour-code by subject so a glance tells you how the week is balanced.' },
+    { icon: 'import', title: 'Bring in your school calendar', text: 'Export your class calendar as an .ics file and import it. The file is read on your device.' },
+    { icon: 'board', title: 'Boards for big projects', text: 'Break a group project or a thesis into cards on a kanban board, from to do to done.' },
+    { icon: 'note', title: 'Notes beside the plan', text: 'Lecture notes, reading lists and ideas, searchable from one box with every match highlighted.' },
+    { icon: 'repeat', title: 'Routines that stick', text: 'A daily routine for review or flashcards shows up on Today every day without retyping it.' },
+    { icon: 'globe', title: 'In your language', text: 'Use it in English, Spanish, French, German, Portuguese (Brazil), Chinese (Simplified), Japanese or Hindi.' },
+  ],
+  faqs: [
+    { q: 'Does it work on my laptop and my phone?', a: 'Yes. Use it in any browser, or install the app on Android or iPhone (the iPhone app is in beta). Your plan syncs through your account.' },
+    { q: 'Can Claude help me plan my study week?', a: 'Yes, if you use Claude. Connect it in Settings and ask it to add study blocks, tasks or notes, and they appear in your planner. <a href="/claude/">How it works</a>.' },
+    { q: 'How much does it cost?', a: 'It is free to use today. See <a href="/pricing/">Pricing</a>.' },
+  ],
+})
