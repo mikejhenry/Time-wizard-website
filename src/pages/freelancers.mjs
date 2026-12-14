@@ -1,0 +1,50 @@
+import { audiencePage } from '../audience.mjs'
+
+export default audiencePage({
+  path: '/for/freelancers/',
+  title: 'Planner for freelancers: time-block client work and admin',
+  description: 'Time-block client work, admin and your own projects on one weekly planner, with boards, notes and contacts. Works on web, Android and iPhone, and with Claude.',
+  h1: 'Fit every client into the week, without overbooking it',
+  lede: 'Time Wizard gives client work, admin and your own projects a block on the clock, so you can see what fits before you say yes to more.',
+  week: {
+    label: 'Example freelance week',
+    today: 1,
+    from: 8, to: 19,
+    blocks: [
+      { d: 0, s: 9, e: 12, t: 'Client A: design', c: 1 },
+      { d: 0, s: 13, e: 14, t: 'Email + admin', c: 6 },
+      { d: 0, s: 14, e: 16, t: 'Client B: edits', c: 2 },
+      { d: 1, s: 9, e: 10, t: 'Discovery call', c: 5 },
+      { d: 1, s: 10.5, e: 13, t: 'Client A: build', c: 1 },
+      { d: 1, s: 14, e: 15, t: 'Invoices', c: 6 },
+      { d: 2, s: 9, e: 12, t: 'Own project', c: 4 },
+      { d: 2, s: 14, e: 17, t: 'Client B: edits', c: 2 },
+      { d: 3, s: 9, e: 12, t: 'Client A: build', c: 1 },
+      { d: 3, s: 15, e: 16, t: 'Portfolio update', c: 4 },
+      { d: 4, s: 9, e: 11, t: 'Client B: review', c: 2 },
+      { d: 4, s: 11, e: 12, t: 'Plan next week', c: 6 },
+      { d: 4, s: 13, e: 17, t: 'Off', c: 3 },
+    ],
+  },
+  problemTitle: 'When every hour is billable, the plan matters',
+  problem: 'Client calls land in your calendar, tasks pile up in a list, and admin happens whenever it can. It\'s hard to see how full the week really is until it\'s too late.',
+  fixes: [
+    'See each client\'s work as blocks on your week.',
+    'Protect time for admin and your own projects.',
+    'Move a block, or several at once, when a call runs long.',
+    'Keep project boards, notes and contacts next to the schedule.',
+  ],
+  helps: [
+    { icon: 'week', title: 'Blocks for every client', text: 'Colour-code by client and see at a glance where the week went. Select several blocks to retime or move them together.' },
+    { icon: 'board', title: 'A board per project', text: 'Columns and cards for each job, with due dates, and drag and drop or tap-to-move.' },
+    { icon: 'people', title: 'Contacts you plan around', text: 'Names, numbers, emails and addresses for clients and collaborators, a tap away.' },
+    { icon: 'chat', title: 'Ask Claude to schedule it', text: 'Connect Claude and ask it to add a call with a reminder, or to tell you what Thursday looks like.' },
+    { icon: 'devices', title: 'Desk and phone, in sync', text: 'Plan on a laptop, check the next block on your phone. Stay signed in on all your devices at once.' },
+    { icon: 'lock', title: 'Works offline, encrypted', text: 'Optional offline mode keeps an encrypted copy on your device for trains and patchy Wi-Fi, and syncs later.' },
+  ],
+  faqs: [
+    { q: 'Does it track hours or send invoices?', a: 'No. Time Wizard is a planner: it helps you decide when work happens. Keep using your invoicing tool for billing.' },
+    { q: 'Can I import my work calendar?', a: 'Yes. Export an .ics file from Google Calendar, Outlook or Apple Calendar and import it. It\'s a one-time copy, so import a fresh file when you need to.' },
+    { q: 'How much does it cost?', a: 'It is free to use today. See <a href="/pricing/">Pricing</a>.' },
+  ],
+})

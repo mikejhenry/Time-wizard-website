@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan your week with Claude: a time-blocking planner that works with Claude | Time Wizard</title>
+<meta name="description" content="Connect Claude to Time Wizard and ask it to add events with reminders, tasks, notes and shopping items. It lands in your planner on every device. Free to start.">
+<link rel="canonical" href="https://www.timewizard.example/claude/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Time Wizard">
+<meta property="og:title" content="Plan your week with Claude, in a real planner">
+<meta property="og:description" content="Connect Claude to Time Wizard and ask it to add events with reminders, tasks, notes and shopping items. It lands in your planner on every device. Free to start.">
+<meta property="og:url" content="https://www.timewizard.example/claude/">
+<meta property="og:image" content="https://www.timewizard.example/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#140d38">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which Claude apps does it work with?","acceptedAnswer":{"@type":"Answer","text":"Time Wizard connects to Claude as a custom connector, so it works wherever you can add one: Claude on the web, the Claude apps and Claude Code."}},{"@type":"Question","name":"What exactly can Claude read?","acceptedAnswer":{"@type":"Answer","text":"Your calendar events, tasks, routines, notes, shopping list, boards and board cards in Time Wizard. Not your contacts, settings or sign-in details, and nothing outside Time Wizard. The privacy page has the full list."}},{"@type":"Question","name":"Where does my data go when Claude reads it?","acceptedAnswer":{"@type":"Answer","text":"Into your Claude conversation, where Anthropic handles it under your Claude account's settings and Anthropic's privacy policy. Time Wizard doesn't send your data to Anthropic on its own."}},{"@type":"Question","name":"What can Claude change?","acceptedAnswer":{"@type":"Answer","text":"It can add events with reminders, tasks, notes, shopping items and board cards; move, edit or delete events and notes; edit or remove shopping items; and mark tasks done. It acts in Time Wizard when you ask it to in a conversation."}},{"@type":"Question","name":"How do I disconnect it?","acceptedAnswer":{"@type":"Answer","text":"Open Settings, then Connect Claude, and revoke the access token. Claude loses access straight away. Deleting your account removes its tokens too."}},{"@type":"Question","name":"Is my token safe?","acceptedAnswer":{"@type":"Answer","text":"Time Wizard stores only a scrambled (hashed) copy of your token, and a token can only reach the data of the account that made it. Treat the connector link like a password and don't share it."}},{"@type":"Question","name":"Do I need Claude to use Time Wizard?","acceptedAnswer":{"@type":"Answer","text":"No. Every feature works without it. The connection is optional."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/icon-192.png" alt="" width="36" height="36">Time Wizard</a>
+  <nav class="nav" aria-label="Main"><a href="/features/">Features</a><a href="/claude/" aria-current="page">Works with Claude</a><a class="hide-sm" href="/#who">Who it's for</a><a class="hide-sm" href="/pricing/">Pricing</a><a class="hide-sm" href="/support/">Support</a><a class="btn primary" href="https://productive-tool.netlify.app/signup">Start free</a></nav>
+</div></header>
+<main id="main">
+
+<section class="band night hero"><div class="wrap">
+  <div>
+    <h1>Ask Claude to plan your week. It lands in your planner.</h1>
+    <p class="lede">You already plan with Claude. Now the plan doesn't stay in the chat. Connect Claude to Time Wizard and it can read your week and add events, tasks, notes and shopping items, which show up on your phone and computer.</p>
+    <div class="ctas"><a class="btn primary" href="https://productive-tool.netlify.app/signup">Start free, then connect Claude</a></div>
+    <p class="fine">Free to start. Connecting Claude is optional, and you can revoke it anytime.</p>
+  </div>
+  <figure class="mock" style="margin:0">
+  <div class="app" role="img" aria-label="Example week built with Claude: the Time Wizard Week view with colour-coded time blocks">
+    <div class="app-bar"><b>Time Wizard</b><div class="tabs"><span>Today</span><span>Daily</span><span class="on">Week</span><span>Notes</span><span>Boards</span></div></div>
+    <div class="grid" style="--days:7;--hh:26px">
+      <div class="dh"></div><div class="dh today">Mon</div><div class="dh">Tue</div><div class="dh">Wed</div><div class="dh">Thu</div><div class="dh">Fri</div><div class="dh">Sat</div><div class="dh">Sun</div>
+      <div class="hours"><div class="hr">7a</div><div class="hr">8a</div><div class="hr">9a</div><div class="hr">10a</div><div class="hr">11a</div><div class="hr">12p</div><div class="hr">1p</div><div class="hr">2p</div><div class="hr">3p</div><div class="hr">4p</div><div class="hr">5p</div><div class="hr">6p</div></div>
+      <div class="col"><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="blk c4 new" style="top:52px;height:50px">Deep work<small>Launch plan</small></div><div class="blk c1" style="top:182px;height:24px">Design review</div></div><div class="col"><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="blk c4 new" style="top:52px;height:50px">Deep work<small>9 am</small></div><div class="blk c3 new" style="top:143px;height:24px">Gym</div></div><div class="col"><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="blk c4 new" style="top:52px;height:50px">Deep work<small>9 am</small></div><div class="blk c5" style="top:208px;height:24px">Dentist</div></div><div class="col"><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="blk c4 new" style="top:52px;height:50px">Deep work<small>9 am</small></div><div class="blk c3 new" style="top:143px;height:24px">Gym</div></div><div class="col"><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="blk c6 new" style="top:78px;height:24px">Weekly review</div></div><div class="col"><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div></div><div class="col"><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div><div class="hr"></div></div>
+    </div>
+  </div>
+  <div class="chat" aria-label="Example request to Claude"><div class="who">You, to Claude</div><div class="you">Block 9 to 11 Monday to Thursday for deep work on the launch plan, gym Tuesday and Thursday at lunch, and a weekly review Friday at 10.</div><div class="ok">Added 7 blocks to your week in Time Wizard.</div></div>
+  <figcaption class="mock-note">Example week built with Claude, drawn to show the app's Week view.</figcaption>
+</figure>
+</div></section>
+
+<section class="band"><div class="wrap split">
+  <div>
+    <h2>A plan in a chat is easy to lose</h2>
+    <p class="lede">Claude is great at turning a messy week into a plan. But then you copy it into a calendar by hand, or it scrolls away. With Time Wizard connected, Claude writes the plan straight into your planner.</p>
+  </div>
+  <div><ul class="ticks"><li>Describe your week in plain words and let Claude create the blocks.</li><li>Ask what Thursday looks like, and Claude reads your real schedule.</li><li>Add to-dos, notes and shopping items mid-conversation.</li><li>Open the app later and everything is there, with reminders set.</li></ul></div>
+</div></section>
+
+<section class="band night"><div class="wrap">
+  <h2 style="color:#fff">Things to ask</h2>
+  <p class="lede">Examples of requests Claude can carry out once Time Wizard is connected.</p>
+  <div class="prompts">
+    <div class="prompt"><q>Schedule a dentist appointment Tuesday at 3:30 with a reminder an hour before.</q><span>Adds the event and its reminder.</span></div><div class="prompt"><q>Add milk, eggs and coffee to my shopping list.</q><span>Adds three items to Shopping.</span></div><div class="prompt"><q>What do I have on Thursday afternoon?</q><span>Reads your Week and tells you.</span></div><div class="prompt"><q>Add a note called Trip ideas with the places we talked about.</q><span>Creates the note in Notes.</span></div><div class="prompt"><q>Mark "send the invoice" as done.</q><span>Ticks off the task.</span></div><div class="prompt"><q>Move my Friday review to 3 pm.</q><span>Updates the event on your week.</span></div><div class="prompt"><q>Put "Book venue" on my Wedding board.</q><span>Adds a card to that board.</span></div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Connect it in about a minute</h2>
+  <ol class="steps"><li><h3>Make a free account</h3><p>Sign up for <a href="https://productive-tool.netlify.app/signup">Time Wizard on the web</a>. An email address is optional.</p></li><li><h3>Create an access token</h3><p>In Time Wizard on the web, open Settings, then Connect Claude, and create a token. You get a connector link to copy.</p></li><li><h3>Add it to Claude</h3><p>Paste the link into Claude as a custom connector. Then just ask Claude to plan with you.</p></li></ol>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>You stay in control</h2>
+  <div class="cols"><div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></div><h3>Only your planner</h3><p>A token reaches only the account that created it, and only Time Wizard data.</p></div><div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Revoke anytime</h3><p>Revoke a token in Settings and access stops at once. Deleting your account removes its tokens.</p></div><div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8 11h8M8 14h5"/></svg></div><h3>Acts when you ask</h3><p>Claude reads or adds things in Time Wizard when you ask it to in a conversation.</p></div></div>
+</div></section>
+
+<section class="band alt"><div class="wrap"><h2>Questions</h2><div class="faq"><details><summary>Which Claude apps does it work with?</summary><p>Time Wizard connects to Claude as a custom connector, so it works wherever you can add one: Claude on the web, the Claude apps and Claude Code.</p></details><details><summary>What exactly can Claude read?</summary><p>Your calendar events, tasks, routines, notes, shopping list, boards and board cards in Time Wizard. Not your contacts, settings or sign-in details, and nothing outside Time Wizard. The <a href="/privacy/#claude">privacy page</a> has the full list.</p></details><details><summary>Where does my data go when Claude reads it?</summary><p>Into your Claude conversation, where Anthropic handles it under your Claude account's settings and Anthropic's privacy policy. Time Wizard doesn't send your data to Anthropic on its own.</p></details><details><summary>What can Claude change?</summary><p>It can add events with reminders, tasks, notes, shopping items and board cards; move, edit or delete events and notes; edit or remove shopping items; and mark tasks done. It acts in Time Wizard when you ask it to in a conversation.</p></details><details><summary>How do I disconnect it?</summary><p>Open Settings, then Connect Claude, and revoke the access token. Claude loses access straight away. Deleting your account removes its tokens too.</p></details><details><summary>Is my token safe?</summary><p>Time Wizard stores only a scrambled (hashed) copy of your token, and a token can only reach the data of the account that made it. Treat the connector link like a password and don't share it.</p></details><details><summary>Do I need Claude to use Time Wizard?</summary><p>No. Every feature works without it. The connection is optional.</p></details></div></div></section>
+
+<section class="band cta-band"><div class="wrap center">
+  <h2>Let Claude plan next week with you</h2>
+  <p class="lede" style="color:#e3e1ff">Start free on the web, connect Claude from Settings, and ask for your first week of blocks.</p>
+  <div class="ctas" style="justify-content:center"><a class="btn primary" href="https://productive-tool.netlify.app/signup">Start free on the web</a><a class="btn ghost" href="/download/">Get the app</a></div>
+</div></section>
+
+</main>
+<footer class="band foot"><div class="wrap">
+  <div class="about"><a class="brand" href="/"><img src="/assets/icon-192.png" alt="" width="36" height="36">Time Wizard</a><p style="margin-top:12px">A time-blocking planner for your week, your tasks and your routines, on the web, Android and iPhone.</p><p>Questions? <a href="mailto:timewizardsupport@gmail.com">timewizardsupport@gmail.com</a></p></div>
+  <div><h2>Product</h2><ul><li><a href="/features/">Features</a></li><li><a href="/claude/">Works with Claude</a></li><li><a href="/download/">Download</a></li><li><a href="/pricing/">Pricing</a></li></ul></div><div><h2>Who it's for</h2><ul><li><a href="/for/adhd/">Adults with ADHD</a></li><li><a href="/for/professionals/">Professionals</a></li><li><a href="/for/students/">Students</a></li><li><a href="/for/freelancers/">Freelancers</a></li><li><a href="/for/parents/">Busy parents</a></li><li><a href="/for/">Everyone else</a></li></ul></div><div><h2>Help</h2><ul><li><a href="/support/">Support and FAQ</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/guides/how-to-time-block/">How to time block</a></li><li><a href="https://productive-tool.netlify.app">Open the web app</a></li></ul></div>
+  <p class="legal">&copy; 2026 Time Wizard. Claude is a trademark of Anthropic, PBC. Time Wizard is an independent app that works with Claude; it is not made, endorsed or sponsored by Anthropic.</p>
+</div></footer>
+</body>
+</html>
