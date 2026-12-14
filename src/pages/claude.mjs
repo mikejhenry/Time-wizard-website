@@ -2,7 +2,8 @@ import { weekMock, cards, steps, faq, faqSchema, ticks, ctaBand } from '../layou
 
 const faqs = [
   { q: 'Which Claude apps does it work with?', a: 'Time Wizard connects to Claude as a custom connector, so it works wherever you can add one: Claude on the web, the Claude apps and Claude Code.' },
-  { q: 'What exactly can Claude read?', a: 'Your calendar events, tasks, routines, notes, shopping list, boards and board cards in Time Wizard. Nothing outside Time Wizard.' },
+  { q: 'What exactly can Claude read?', a: 'Your calendar events, tasks, routines, notes, shopping list, boards and board cards in Time Wizard. Not your contacts, settings or sign-in details, and nothing outside Time Wizard. The <a href="/privacy/#claude">privacy page</a> has the full list.' },
+  { q: 'Where does my data go when Claude reads it?', a: 'Into your Claude conversation, where Anthropic handles it under your Claude account\'s settings and Anthropic\'s privacy policy. Time Wizard doesn\'t send your data to Anthropic on its own.' },
   { q: 'What can Claude change?', a: 'It can add events with reminders, tasks, notes, shopping items and board cards; move, edit or delete events and notes; edit or remove shopping items; and mark tasks done. It acts in Time Wizard when you ask it to in a conversation.' },
   { q: 'How do I disconnect it?', a: 'Open Settings, then Connect Claude, and revoke the access token. Claude loses access straight away. Deleting your account removes its tokens too.' },
   { q: 'Is my token safe?', a: 'Time Wizard stores only a scrambled (hashed) copy of your token, and a token can only reach the data of the account that made it. Treat the connector link like a password and don\'t share it.' },

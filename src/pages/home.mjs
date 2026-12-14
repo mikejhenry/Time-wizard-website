@@ -1,3 +1,4 @@
+import { audienceGrid } from '../audiences.mjs'
 import { weekMock, cards, steps, faq, faqSchema, ticks, ctaBand, icon } from '../layout.mjs'
 
 const faqs = [
@@ -147,13 +148,7 @@ export default {
 <section class="band alt" id="who"><div class="wrap">
   <h2>Who uses Time Wizard</h2>
   <p class="lede">Different weeks, same idea: give the things that matter a time.</p>
-  <div class="audiences" style="margin-top:24px">
-    <a href="${url('/claude/')}"><strong>People who plan with Claude</strong><span>Ask Claude to build your week, and see it in your planner.</span><em>Plan with Claude</em></a>
-    <a href="${url('/for/students/')}"><strong>Students</strong><span>Classes, study blocks and deadlines on one week.</span><em>For students</em></a>
-    <a href="${url('/for/freelancers/')}"><strong>Freelancers</strong><span>Client work, admin and your own projects, without overbooking.</span><em>For freelancers</em></a>
-    <a href="${url('/for/parents/')}"><strong>Busy parents</strong><span>School runs, routines and the shopping list in one place.</span><em>For parents</em></a>
-    <a href="${url('/for/losing-track-of-time/')}"><strong>People who lose track of time</strong><span>See the day as blocks, with reminders before each one.</span><em>See how it helps</em></a>
-  </div>
+  ${audienceGrid(url)}
 </div></section>
 
 <section class="band"><div class="wrap split">

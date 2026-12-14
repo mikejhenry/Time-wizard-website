@@ -33,6 +33,12 @@ export function audiencePage(a) {
   ${cards(a.helps)}
 </div></section>
 
+${a.prompts ? `<section class="band night"><div class="wrap">
+  <h2 style="color:#fff">${a.promptsTitle || 'Things to ask Claude'}</h2>
+  <p class="lede">${a.promptsLede || 'If you connect Claude (optional), requests like these land straight in your planner.'}</p>
+  <div class="prompts">${a.prompts.map(([q, s]) => `<div class="prompt"><q>${q}</q><span>${s}</span></div>`).join('')}</div>
+</div></section>` : ''}
+
 ${a.extra ? a.extra(ctx) : ''}
 
 ${a.faqs ? `<section class="band"><div class="wrap"><h2>Questions</h2>${faq(a.faqs, url)}</div></section>` : ''}
