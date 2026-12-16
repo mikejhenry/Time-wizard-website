@@ -98,6 +98,24 @@ const FOOT = [
   ['Help', [['/support/', 'Support and FAQ'], ['/privacy/', 'Privacy'], ['/guides/how-to-time-block/', 'How to time block'], ['@app', 'Open the web app']]],
 ]
 
+// Measurement (README.md, section Measurement). All of it is off until set in site.config.mjs.
+export const visitCounts = config => (config.tracking && config.tracking.visitCounts) || null
+
+function verifyTags(config) {
+  const t = config.tracking || {}
+  return (t.googleSiteVerification ? `<meta name="google-site-verification" content="${esc(t.googleSiteVerification)}">\n` : '') +
+    (t.bingSiteVerification ? `<meta name="msvalidate.01" content="${esc(t.bingSiteVerification)}">\n` : '')
+}
+
+function measurementScripts({ config, preview, inline }) {
+  const t = config.tracking || {}
+  const vc = visitCounts(config)
+  const attrs = ` data-app-hosts="${esc(new URL(config.webAppUrl).hostname)}"${t.appStoreProviderToken ? ` data-pt="${esc(t.appStoreProviderToken)}"` : ''}${vc ? ' data-goals="on"' : ''}`
+  const links = preview ? `<script${attrs}>${inline.js}</script>` : `<script src="/assets/campaign-links.js"${attrs}></script>`
+  const counts = vc && !preview ? `\n<script defer data-domain="${esc(vc.plausibleDomain)}" src="${esc(vc.scriptUrl)}"></script>` : ''
+  return links + counts
+}
+
 export function renderPage(page, ctx) {
   const { config, url, preview, inline } = ctx
   const canonical = config.siteUrl + (page.path === '/404' ? '/404' : page.path)
@@ -124,7 +142,7 @@ ${page.noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="cano
 <meta name="theme-color" content="#140d38">
 <link rel="icon" type="image/png" href="${preview ? inline.icon : '/favicon.png'}">
 ${preview ? '' : '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">\n<link rel="preload" href="/assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>\n'}${preview ? `<style>${inline.css}</style>` : '<link rel="stylesheet" href="/assets/styles.css">'}
-${schemas.map(s => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n')}
+${verifyTags(config)}${schemas.map(s => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n')}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -140,6 +158,7 @@ ${page.body(ctx)}
   ${FOOT.map(([h, links]) => `<div><h2>${h}</h2><ul>${links.map(footLink).join('')}</ul></div>`).join('')}
   <p class="legal">&copy; ${new Date().getFullYear()} ${config.appName}. Claude is a trademark of Anthropic, PBC. ${config.appName} is an independent app that works with Claude; it is not made, endorsed or sponsored by Anthropic.</p>
 </div></footer>
+${measurementScripts(ctx)}
 </body>
 </html>
 `

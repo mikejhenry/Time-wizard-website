@@ -29,6 +29,21 @@ for (const f of files) {
 // Where a page's file goes: '/' -> index.html, '/features/' -> features/index.html, '/404' -> 404.html
 const fileFor = p => (p.path === '/404' ? '404.html' : join(p.path.replace(/^\//, ''), 'index.html'))
 
+// Turning on visit counts needs the counting service allowed by the security headers in
+// netlify.toml, or browsers would block it silently. Stop here if it isn't.
+const vc = config.tracking && config.tracking.visitCounts
+if (vc) {
+  const toml = await readFile(join(root, 'netlify.toml'), 'utf8')
+  const origin = new URL(vc.apiOrigin || vc.scriptUrl).origin
+  for (const d of ['script-src', 'connect-src']) {
+    const m = toml.match(new RegExp(d + ' ([^;"]*)'))
+    if (!m || !m[1].includes(origin)) {
+      console.error(`tracking.visitCounts is set, but netlify.toml doesn't list ${origin} in ${d}. Add it there, then build again.`)
+      process.exit(1)
+    }
+  }
+}
+
 let inline = null
 if (preview) {
   const css = await readFile(join(root, 'src', 'styles.css'), 'utf8')
@@ -39,11 +54,13 @@ if (preview) {
       .replace('/assets/fonts/inter-latin.woff2', 'data:font/woff2;base64,' + (await font('inter-latin.woff2')))
       .replace('/assets/fonts/sora-latin.woff2', 'data:font/woff2;base64,' + (await font('sora-latin.woff2'))),
     icon: await img('icon-192.png'),
+    js: (await readFile(join(root, 'src', 'campaign-links.js'), 'utf8')).replace(/<\/script/gi, '<\\/script'),
   }
   await rm(outDir, { recursive: true, force: true })
 } else {
   // public/ also holds hand-made files (icons, fonts, favicon): only replace generated ones.
   await cp(join(root, 'src', 'styles.css'), join(outDir, 'assets', 'styles.css'))
+  await cp(join(root, 'src', 'campaign-links.js'), join(outDir, 'assets', 'campaign-links.js'))
 }
 
 for (const page of pages) {

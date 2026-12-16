@@ -27,4 +27,22 @@ export default {
 
   // PLACEHOLDER: the Chores app's site, for the cross-promotion line on the parents page.
   choresUrl: null,
+
+  // Measurement. Everything here is optional and off (null) until filled in.
+  // See README.md, section Measurement.
+  tracking: {
+    // Search Console / Bing Webmaster Tools verification codes (just the code, not the tag).
+    // Or verify by DNS and leave these null.
+    googleSiteVerification: null,
+    bingSiteVerification: null,
+    // App Store Connect provider token (the pt= value of a campaign link), used once
+    // downloads.appStore is set so App Store Connect can count campaigns.
+    appStoreProviderToken: null,
+    // null = no analytics script at all (what the privacy page promises today).
+    // To turn on cookieless visit counts with Plausible, set to
+    //   { plausibleDomain: 'your-domain.com', scriptUrl: 'https://plausible.io/js/script.js', apiOrigin: 'https://plausible.io' }
+    // and add apiOrigin to script-src and connect-src in netlify.toml (the build stops until you do).
+    // The privacy page wording changes automatically.
+    visitCounts: null,
+  },
 }

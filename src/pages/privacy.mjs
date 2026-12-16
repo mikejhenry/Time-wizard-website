@@ -1,4 +1,4 @@
-import { cards } from '../layout.mjs'
+import { cards, visitCounts } from '../layout.mjs'
 
 // Kept in step with the app's privacy policy (ProductivityTool src/pages/legal/PrivacyPolicyPage.tsx)
 // and checked against the code on Dec 14, 2026: the Claude connector (supabase/functions/mcp) and
@@ -15,13 +15,26 @@ export default {
 </div></section>
 <section class="band"><div class="wrap">
   ${cards([
-    { icon: 'shield', title: 'No ads, no tracking', text: 'Time Wizard shows no ads and uses no analytics or tracking tools. Your data is never sold or rented. This website doesn\'t use tracking either.' },
+    { icon: 'shield', title: 'No ads, no tracking', text: visitCounts(config)
+      ? 'The Time Wizard app shows no ads and uses no analytics or tracking tools. Your data is never sold or rented. This website counts visits without cookies (see below).'
+      : 'Time Wizard shows no ads and uses no analytics or tracking tools. Your data is never sold or rented. This website doesn\'t use tracking either.' },
     { icon: 'people', title: 'Email is optional', text: 'You can sign up with just a password. Add an email in Settings if you want to be able to reset it.' },
     { icon: 'import', title: 'Calendar files stay on your device', text: 'When you import an .ics file, it is read on your device and only the events are saved. Time Wizard never connects to your Google, Outlook or Apple account.' },
     { icon: 'chat', title: 'Claude is off until you connect it', text: 'Claude can only reach your planner after you create an access link in Settings, and you can cut it off there at any time. Details below.' },
     { icon: 'lock', title: 'Offline copy is encrypted', text: 'Optional offline mode keeps an encrypted copy (AES-256-GCM) on your device, so it stays unreadable without your key. Details below.' },
     { icon: 'shield', title: 'Delete everything', text: 'Delete your account in Settings. Everything is hidden at once and permanently deleted after 30 days, so you have time to change your mind.' },
   ])}
+</div></section>
+
+<section class="band" id="website"><div class="wrap article">
+  <h2>This website</h2>
+  <ul>
+    ${visitCounts(config)
+      ? '<li>It sets no cookies and runs no advertising scripts. It counts visits with Plausible, a privacy-friendly analytics service that sets no cookies, stores no internet addresses and doesn\'t follow you to other sites. We see totals only: pages viewed, the site or campaign that sent the visit, and how many visits lead to the app.</li>'
+      : '<li>It sets no cookies and runs no analytics, advertising or tracking scripts, and it loads nothing from other companies.</li>'}
+    <li>Some links we share carry campaign labels, such as <code>utm_source=youtube</code>. They name the post or ad, not you. If you arrive through one, the site passes the same labels to the web app or the app store when you click through, so we can count which posts bring people. The site saves nothing on your device to do this.</li>
+    <li>The company that hosts the site keeps standard server logs, such as internet addresses and the pages requested, to run and protect it.</li>
+  </ul>
 </div></section>
 
 <section class="band alt" id="claude"><div class="wrap article">

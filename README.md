@@ -3,8 +3,9 @@
 The public marketing site for Time Wizard: home page, a page for each audience, features,
 download, pricing, privacy summary, support/FAQ and a time-blocking guide.
 
-Plain static HTML and CSS with no JavaScript and no third-party requests (fonts are self-hosted,
-there are no analytics), so it can be served by Netlify, GitHub Pages or any static host.
+Plain static HTML and CSS, one small self-hosted script for campaign links, and no third-party
+requests (fonts are self-hosted, there are no analytics), so it can be served by Netlify, GitHub
+Pages or any static host.
 
 ## Pages
 
@@ -48,6 +49,31 @@ node scripts/build.mjs --preview  # writes preview/ (relative links, inlined CSS
 ```
 
 Commit `public/` after building, so the site also works on hosts that don't run a build.
+
+## Measurement
+
+The site keeps the privacy page's promise: no cookies, nothing saved on the device, no analytics
+or ad companies. What it does instead:
+
+- **Campaign links.** Share links with UTM tags, such as
+  `https://<domain>/for/students/?utm_source=tiktok&utm_medium=social&utm_campaign=students_finals`.
+  `src/campaign-links.js` (copied to `public/assets/`, inlined in the preview) keeps those labels
+  on every link to another page of the site and passes them on when someone clicks through: to
+  the web app's sign-up page as `utm_*`, to Google Play inside its `referrer` parameter (Play
+  Console shows them under acquisition), and to the App Store as `ct` (App Store Connect shows
+  campaigns). Labels must be letters, numbers, `.`, `_`, `-` or `~`, and are lowercased. It sends
+  nothing anywhere itself. The web app still has to save the labels at sign-up to count them.
+- **Search Console and Bing.** Put the verification codes in `tracking` in `site.config.mjs`, or
+  verify by DNS and leave them `null`.
+- **App Store campaigns.** Once `downloads.appStore` is set, put your App Store Connect provider
+  token in `tracking.appStoreProviderToken`.
+- **Visit counts (off).** `tracking.visitCounts` can turn on Plausible, a cookieless analytics
+  service, plus a "Get app" goal for clicks on sign-up and store links. Turning it on changes the
+  privacy page wording automatically, and the build stops until `netlify.toml` allows the service
+  in `script-src` and `connect-src`.
+
+No advertising pixels (Meta, TikTok, Google Ads) are on the site. Add them only with a consent
+banner and an updated privacy policy, when you start ads that send people to the website.
 
 ## Deploying
 
