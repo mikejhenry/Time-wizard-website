@@ -67,7 +67,7 @@
     } else if (k === 'google-play' && !u.searchParams.has('referrer')) {
       u.searchParams.set('referrer', tags.map(function (t) { return t[0] + '=' + t[1]; }).join('&'));
     } else if (k === 'app-store') {
-      var ct = (value('utm_campaign') || value('utm_source')).slice(0, 40);
+      var ct = (value('utm_campaign') || value('utm_source')).slice(0, 30);
       if (ct && !u.searchParams.has('ct')) u.searchParams.set('ct', ct);
       if (cfg.pt && !u.searchParams.has('pt')) u.searchParams.set('pt', cfg.pt);
     }
