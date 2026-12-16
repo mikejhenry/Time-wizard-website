@@ -16,8 +16,8 @@ export default {
 <section class="band"><div class="wrap">
   ${cards([
     { icon: 'shield', title: 'No ads, no tracking', text: visitCounts(config)
-      ? 'The Time Wizard app shows no ads and uses no analytics or tracking tools. Your data is never sold or rented. This website counts visits without cookies (see below).'
-      : 'Time Wizard shows no ads and uses no analytics or tracking tools. Your data is never sold or rented. This website doesn\'t use tracking either.' },
+      ? 'The Time Wizard app shows no ads and uses no advertising or third-party tracking tools. It counts how it is used only in its own database, as totals. Your data is never sold or rented. This website counts visits without cookies (see below).'
+      : 'Time Wizard shows no ads and uses no advertising or third-party tracking tools. The app counts how it is used only in its own database, as totals. Your data is never sold or rented. This website doesn\'t use tracking either.' },
     { icon: 'people', title: 'Email is optional', text: 'You can sign up with just a password. Add an email in Settings if you want to be able to reset it.' },
     { icon: 'import', title: 'Calendar files stay on your device', text: 'When you import an .ics file, it is read on your device and only the events are saved. Time Wizard never connects to your Google, Outlook or Apple account.' },
     { icon: 'chat', title: 'Claude is off until you connect it', text: 'Claude can only reach your planner after you create an access link in Settings, and you can cut it off there at any time. Details below.' },

@@ -7,7 +7,7 @@ const faqs = [
   { q: 'Do I need Claude to use it?', a: 'No. Time Wizard is a complete planner on its own. Connecting Claude is optional, and you can switch it off at any time.' },
   { q: 'What can Claude see and change?', a: 'Once you connect it, Claude can read your week, tasks, routines, notes, shopping list and boards. It can add events with reminders, tasks, notes, shopping items and board cards, change or delete events and notes, update the shopping list, and mark tasks done. You create the connection in Settings and can revoke it whenever you like. <a href="/claude/">More about Claude</a>.' },
   { q: 'Can I bring my existing calendar?', a: 'Yes. Export an .ics file from Google Calendar, Outlook or Apple Calendar and import it. The file is read on your device, and the import is a one-time copy rather than a live link.' },
-  { q: 'Is my data private?', a: 'Time Wizard has no ads and no analytics or tracking tools, and your data is never sold. An email address is optional. You can delete your account and everything in it from Settings. See <a href="/privacy/">Privacy</a>.' },
+  { q: 'Is my data private?', a: 'Time Wizard has no ads and no advertising or third-party tracking tools, and your data is never sold. We count how the app is used only in our own systems, as totals. An email address is optional. You can delete your account and everything in it from Settings. See <a href="/privacy/">Privacy</a>.' },
 ]
 
 export default {
@@ -158,7 +158,7 @@ export default {
     <p><a href="${url('/privacy/')}">How your data is handled</a></p>
   </div>
   <div class="cols">
-    <div class="card"><div class="ic">${icon('shield')}</div><h3>No ads, no tracking</h3><p>No advertising and no analytics tools. Your data is never sold.</p></div>
+    <div class="card"><div class="ic">${icon('shield')}</div><h3>No ads, no tracking</h3><p>No advertising and no third-party tracking tools. Your data is never sold.</p></div>
     <div class="card"><div class="ic">${icon('lock')}</div><h3>Offline, encrypted</h3><p>Optional offline mode keeps an encrypted copy on your device and syncs when you're back online.</p></div>
   </div>
 </div></section>
