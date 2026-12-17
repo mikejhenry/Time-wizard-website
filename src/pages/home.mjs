@@ -13,9 +13,9 @@ const faqs = [
 export default {
   path: '/',
   priority: 1.0,
-  title: 'Time Wizard: time-blocking planner for your week, tasks and routines',
-  ogTitle: 'Time Wizard: the planner Claude can fill',
-  description: 'Plan your week in time blocks with tasks, daily routines, notes, lists and boards in one app. Works on the web, Android and iPhone, and with Claude. Free to start.',
+  title: 'Time Wizard: time-blocking planner for students and busy professionals',
+  ogTitle: 'Time Wizard: plan school, work and life in time blocks',
+  description: 'Classes, meetings, deadlines and daily routines on one weekly plan, with a reminder before each block. Tasks, notes, lists and boards on the web, Android and iPhone. Free to start.',
   schema: ({ config }) => [
     {
       '@context': 'https://schema.org',
@@ -25,7 +25,7 @@ export default {
       operatingSystem: 'Web, Android, iOS',
       url: config.siteUrl + '/',
       image: config.siteUrl + '/assets/icon-512.png',
-      description: 'A time-blocking planner with a weekly time-block grid, tasks, daily routines, notes, a shopping list and kanban boards, on the web, Android and iPhone. It can connect to Claude so you can ask Claude to add events, tasks and notes.',
+      description: 'A time-blocking planner for students, busy professionals and anyone who wants to manage their time better, with a weekly time-block grid, tasks, daily routines, notes, a shopping list and kanban boards, on the web, Android and iPhone. It can also connect to Claude.',
       inLanguage: ['en', 'es', 'fr', 'de', 'pt-BR', 'zh-CN', 'ja', 'hi'],
     },
     { '@context': 'https://schema.org', '@type': 'WebSite', name: config.appName, url: config.siteUrl + '/' },
@@ -36,8 +36,8 @@ export default {
     return `
 <section class="band night hero"><div class="wrap">
   <div>
-    <h1>Plan your week in time blocks. Let Claude fill them in.</h1>
-    <p class="lede">Time Wizard is a time-blocking planner that keeps your week, your tasks and your daily routines in one place, on your phone and your computer. Ask Claude to add an event, and it lands in your week.</p>
+    <h1>Take charge of your week, one time block at a time.</h1>
+    <p class="lede">Time Wizard is a time-blocking planner for students, busy professionals and anyone who wants to manage their time better. Classes, meetings, deadlines and daily routines sit on one week, with a reminder before each block, on your phone and your computer.</p>
     <div class="ctas"><a class="btn primary" href="${config.webAppUrl}/signup">Start free on the web</a><a class="btn ghost" href="${url('/download/')}">Get the app</a></div>
     <p class="fine">Free to start. No credit card. Email optional.</p>
   </div>
@@ -45,13 +45,13 @@ export default {
     today: 1,
     blocks: [
       { d: 0, s: 7, e: 7.75, t: 'Morning routine', c: 3 },
-      { d: 0, s: 9, e: 11, t: 'Deep work', sub: 'Proposal draft', c: 4 },
+      { d: 0, s: 9, e: 11, t: 'Lecture', sub: 'Biology 101', c: 2 },
       { d: 0, s: 12, e: 13, t: 'Lunch + walk', c: 6 },
       { d: 0, s: 14, e: 15.5, t: 'Client call', c: 1 },
       { d: 1, s: 7, e: 7.75, t: 'Morning routine', c: 3 },
       { d: 1, s: 9, e: 10.5, t: 'Team standup', sub: '9 to 10:30', c: 1 },
-      { d: 1, s: 11, e: 12.5, t: 'Deep work', c: 4 },
-      { d: 1, s: 15.5, e: 16.5, t: 'Dentist', sub: '3:30 pm', c: 5, isNew: true },
+      { d: 1, s: 11, e: 12.5, t: 'Deep work', sub: 'Proposal draft', c: 4 },
+      { d: 1, s: 15.5, e: 17, t: 'Study block', sub: 'Essay due Friday', c: 5 },
       { d: 2, s: 7, e: 7.75, t: 'Morning routine', c: 3 },
       { d: 2, s: 10, e: 12, t: 'Workshop', c: 2 },
       { d: 2, s: 17, e: 18, t: 'Gym', c: 3 },
@@ -62,15 +62,14 @@ export default {
       { d: 5, s: 10, e: 12, t: 'Farmers market', c: 3 },
       { d: 6, s: 17, e: 18, t: 'Weekly review', c: 6 },
     ],
-    chat: { ask: 'Schedule a dentist appointment Tuesday at 3:30 with a reminder an hour before.', done: 'Added Dentist on Tuesday at 3:30 pm, with a reminder at 2:30.' },
   })}
 </div></section>
 
 <div class="facts" role="list" aria-label="Quick facts">
   <span role="listitem">Web, Android and iPhone</span>
   <span role="listitem">In 8 languages</span>
-  <span role="listitem">Works with Claude</span>
   <span role="listitem">No ads, no tracking</span>
+  <span role="listitem">Works with Claude</span>
 </div>
 
 <section class="band"><div class="wrap split">
@@ -115,8 +114,8 @@ export default {
 
 <section class="band night"><div class="wrap split">
   <div>
-    <h2 style="color:#fff">The planner Claude can fill</h2>
-    <p class="lede">Connect Claude to Time Wizard and plan in plain words. Claude can read your week and add to it, and everything it adds shows up in the app on every device.</p>
+    <h2 style="color:#fff">Optional: plan in plain words with Claude</h2>
+    <p class="lede">If you use Claude, you can connect it to Time Wizard and plan in plain words. Claude can read your week and add to it, and everything it adds shows up in the app on every device.</p>
     <div class="ctas"><a class="btn primary" href="${url('/claude/')}">How it works with Claude</a></div>
   </div>
   <div class="prompts" style="margin:0">

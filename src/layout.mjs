@@ -94,7 +94,7 @@ const NAV = [
 
 const FOOT = [
   ['Product', [['/features/', 'Features'], ['/claude/', 'Works with Claude'], ['/download/', 'Download'], ['/pricing/', 'Pricing']]],
-  ["Who it's for", [['/for/adhd/', 'Adults with ADHD'], ['/for/professionals/', 'Professionals'], ['/for/students/', 'Students'], ['/for/freelancers/', 'Freelancers'], ['/for/parents/', 'Busy parents'], ['/for/', 'Everyone else']]],
+  ["Who it's for", [['/for/students/', 'Students'], ['/for/professionals/', 'Professionals'], ['/for/adhd/', 'Adults with ADHD'], ['/for/freelancers/', 'Freelancers'], ['/for/parents/', 'Busy parents'], ['/for/', 'Everyone else']]],
   ['Help', [['/support/', 'Support and FAQ'], ['/privacy/', 'Privacy'], ['/guides/how-to-time-block/', 'How to time block'], ['@app', 'Open the web app']]],
 ]
 
